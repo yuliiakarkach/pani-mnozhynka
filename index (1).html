@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пані Множинка — навчальний Instagram</title>
+<style>
+:root{--ink:#262626;--muted:#737373;--line:#dbdbdb;--cream:#fff9ed;--yellow:#ffd86b;--pink:#ffd9e3;--blue:#dff2ff;--mint:#dff7eb}
+*{box-sizing:border-box}body{margin:0;background:#fafafa;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.topbar{height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 935px)/2));position:sticky;top:0;z-index:5}
+.logo{font-family:Georgia,serif;font-size:25px;font-weight:bold;font-style:italic}.topnote{font-size:13px;color:var(--muted)}
+.wrap{max-width:935px;margin:28px auto;padding:0 18px}
+.profile{display:grid;grid-template-columns: minmax(110px,1fr) 2fr;gap:28px;align-items:center;padding:12px 4px 24px;border-bottom:1px solid var(--line)}
+.avatar-ring{width:142px;height:142px;border-radius:50%;padding:5px;background:conic-gradient(#ffb347,#ff6f91,#a58bff,#64c9d7,#ffb347);margin:auto}
+.avatar{width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,#fff0c5,#ffe1e9 55%,#e0f4ff);border:4px solid white;display:grid;place-items:center;font-size:66px}
+.name-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.username{font-size:21px;font-weight:400}.follow{border:0;background:#3797f0;color:white;padding:8px 18px;border-radius:8px;font-weight:bold;cursor:pointer}.stats{display:flex;gap:34px;margin:22px 0;font-size:15px}.stats b{font-weight:700}.bio{line-height:1.55;font-size:14px}.bio strong{display:block}
+.highlights{display:flex;gap:25px;padding:22px 4px 25px;overflow-x:auto}.highlight{text-align:center;min-width:76px;font-size:12px}.bubble{width:68px;height:68px;border-radius:50%;padding:4px;border:1px solid #cfcfcf;margin:0 auto 7px;background:#fff}.bubble span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-size:29px;background:var(--cream)}
+.tabs{display:flex;justify-content:center;gap:65px;border-top:1px solid var(--line)}.tab{background:none;border:0;padding:17px 4px;color:var(--muted);font-size:12px;letter-spacing:1px;cursor:pointer;border-top:1px solid transparent;margin-top:-1px}.tab.active{border-top:1px solid #262626;color:#262626;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.post{position:relative;aspect-ratio:1/1;background:#fff;overflow:hidden;cursor:pointer;border:0;padding:0;text-align:left;color:inherit}.art{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;background:linear-gradient(145deg,#fff0c9,#ffe0e8 58%,#e1f4ff)}.post:nth-child(2) .art{background:linear-gradient(145deg,#e0f7eb,#dff2ff)}.post:nth-child(3) .art{background:linear-gradient(145deg,#fff2d8,#e9e2ff)}.post:nth-child(4) .art{background:linear-gradient(145deg,#fce1e8,#fff4d6)}.post:nth-child(5) .art{background:linear-gradient(145deg,#dff2ff,#e2f7eb)}.post:nth-child(6) .art{background:linear-gradient(145deg,#f0e6ff,#fff0cf)}.emoji{font-size:clamp(38px,7vw,68px);line-height:1.2}.post h3{font-size:clamp(13px,2vw,19px);margin:10px 0 4px}.post p{font-size:clamp(10px,1.4vw,13px);margin:0;max-width:230px;line-height:1.35}.overlay{position:absolute;inset:0;background:#0009;color:white;display:grid;place-items:center;opacity:0;transition:.2s;font-weight:bold}.post:hover .overlay{opacity:1}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin:18px 0}.panel.active{display:block}.panel h2{margin-top:0}.muted{color:var(--muted)}.challenge{background:#fff8e5;border:1px dashed #e7bd50;border-radius:14px;padding:15px;margin:14px 0}.question{font-size:27px;font-weight:bold;margin:16px 0}.answers{display:flex;gap:10px;flex-wrap:wrap}.answer,.btn{border:0;border-radius:9px;padding:11px 17px;background:#3797f0;color:white;font-weight:bold;cursor:pointer}.answer{background:#f1f7ff;color:#24476a;border:1px solid #cfe5ff;font-size:18px}.answer:disabled{opacity:.65}.btn:disabled{opacity:.45;cursor:not-allowed}.feedback{min-height:28px;font-weight:bold;margin:12px 0}.progress{height:8px;background:#eee;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:#67c99a;width:0;transition:.2s}.tablewrap{overflow:auto}table{border-spacing:4px;width:100%;min-width:470px;text-align:center}th,td{padding:9px 5px;border-radius:8px;background:#f5f7fa;font-weight:bold}th{background:#fff0c9}td{cursor:pointer}td:hover{background:#dff2ff}.caption{padding:14px 2px;font-size:14px;line-height:1.5}.actions{display:flex;gap:18px;align-items:center;margin:8px 0}.like{border:0;background:none;font-size:24px;cursor:pointer;padding:0}.comment{border:1px solid var(--line);border-radius:9px;padding:10px;width:100%;margin-top:10px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+/* Stories: hidden until a highlight is opened */
+.story-viewer{display:none;position:fixed;inset:0;z-index:20;background:rgba(20,20,20,.72);align-items:center;justify-content:center;padding:18px;}
+.story-viewer.show{display:flex;}
+.story-card{position:relative;width:min(100%,480px);min-height:420px;max-height:90vh;overflow:auto;background:linear-gradient(155deg,#fff9ed,#fff0f5 60%,#eaf7ff);border-radius:20px;box-shadow:0 18px 60px rgba(0,0,0,.28);padding:18px;display:flex;flex-direction:column;}
+.story-progress{height:5px;border-radius:9px;background:linear-gradient(90deg,#ffb347 var(--story-width,0%),#e8e2dc var(--story-width,0%));margin-bottom:14px;}
+.story-head{display:flex;align-items:center;justify-content:space-between;font-weight:bold;font-size:16px;}
+.story-head button{border:0;background:#fff;border-radius:50%;width:38px;height:38px;font-size:23px;line-height:1;cursor:pointer;}
+.story-content{flex:1;text-align:center;padding:18px 4px;}
+.story-emoji{font-size:56px;margin:8px 0 12px;}
+.story-content h2{font-size:23px;margin:8px 0;}
+.story-content p{font-size:17px;line-height:1.45;}
+.story-choices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0;}
+.story-choices button,.story-controls button{border:0;border-radius:10px;padding:11px 16px;background:#3797f0;color:#fff;font-weight:bold;font-size:16px;cursor:pointer;}
+.story-choices button:disabled{opacity:.65;}
+.story-feedback{font-weight:bold;color:#246b4a;min-height:28px;}
+.story-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.story-controls span{font-weight:bold;color:var(--muted);}
+@media(max-width:600px){.story-card{min-height:400px;padding:14px}.story-content h2{font-size:21px}.story-content p{font-size:16px}}
+
+@media(max-width:600px){.wrap{margin:14px auto;padding:0 8px}.profile{gap:12px;grid-template-columns:105px 1fr}.avatar-ring{width:96px;height:96px}.avatar{font-size:44px}.username{font-size:17px}.stats{gap:12px;margin:14px 0;font-size:12px}.bio{font-size:12px}.highlights{gap:14px}.tabs{gap:30px}.topnote{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="logo">Instagram</div><div class="topnote">Навчальний макет для 2-Б · 💛</div><div>⌕　♡</div></div>
+<div class="wrap">
+<header class="profile">
+ <div class="avatar-ring"><div class="avatar">🧮</div></div>
+ <div>
+  <div class="name-line"><span class="username">mnozhka_blog</span><button class="follow" id="follow">Підписатися</button></div>
+  <div class="stats"><span><b>12</b> дописів</span><span><b id="followers">128</b> підписників</span><span><b>42</b> підписок</span></div>
+  <div class="bio"><strong>Пані Множинка 💛 Математика без нудьги!</strong>Допомагаю дітям дружити з математикою 🧠<br>Тут множимо, граємо й перемагаємо! 🏆<br><b>#2Бклас #математичніпригоди</b></div>
+ </div>
+</header>
+<div class="highlights">
+ <button class="highlight story-open" onclick="openStory(0)"><div class="bubble"><span>✖️</span></div>Множення</button>
+ <button class="highlight story-open" onclick="openStory(1)"><div class="bubble"><span>🧩</span></div>Загадки</button>
+ <button class="highlight story-open" onclick="openStory(2)"><div class="bubble"><span>🏆</span></div>Челенджі</button>
+ <button class="highlight story-open" onclick="openStory(3)"><div class="bubble"><span>💡</span></div>Підказки</button>
+ <button class="highlight story-open" onclick="openStory(4)"><div class="bubble"><span>⭐</span></div>Перемоги</button>
+</div>
+<div id="storyViewer" class="story-viewer" aria-live="polite">
+ <div class="story-card">
+  <div class="story-progress" id="storyProgress"></div>
+  <div class="story-head"><span>🧮 Пані Множинка</span><button onclick="closeStory()" aria-label="Закрити">✕</button></div>
+  <div class="story-content"><div class="story-emoji" id="storyEmoji">✖️</div><h2 id="storyTitle">Математична історія</h2><p id="storyText"></p><div id="storyChoices" class="story-choices"></div><p id="storyFeedback" class="story-feedback"></p></div>
+  <div class="story-controls"><button onclick="prevStory()">← Назад</button><span id="storyCounter">1 / 3</span><button onclick="nextStory()">Далі →</button></div>
+ </div>
+</div>
+<div class="tabs">
+ <button class="tab active" data-view="posts">▦　ДОПИСИ</button>
+ <button class="tab" data-view="quiz">♧　МАТЕМАТИЧНИЙ БАТЛ</button>
+ <button class="tab" data-view="table">▤　ТАБЛИЦЯ</button>
+</div>
+<section id="posts" class="view">
+ <div class="grid">
+  <button class="post" onclick="openPost(0)"><div class="art"><div class="emoji">👯‍♀️ × 2</div><h3>Множення — це зручно!</h3><p>Однакові доданки стають коротшим записом</p></div><div class="overlay">♡　💬　Переглянути</div></button>
+  <button class="post" onclick="openPost(1)"><div class="art"><div class="emoji">🍎🍎🍎</div><h3>Задача дня</h3><p>У 3 кошиках по 4 яблука. Скільки разом?</p></div><div class="overlay">♡　💬　Переглянути</div></button>
+  <button class="post" onclick="openPost(2)"><div class="art"><div class="emoji">5️⃣ × ⭐</div><h3>Секрет п'ятірок</h3><p>Дізнайся, на які цифри закінчуються відповіді</p></div><div class="overlay">♡　💬　Переглянути</div></button>
+  <button class="post" onclick="openPost(3)"><div class="art"><div class="emoji">🕵️‍♀️</div><h3>Знайди помилку</h3><p>6 × 4 = 26? Перевір уважність!</p></div><div class="overlay">♡　💬　Переглянути</div></button>
+  <button class="post" onclick="openPost(4)"><div class="art"><div class="emoji">🎯</div><h3>Математичний батл</h3><p>8 завдань — перевір свою суперсилу</p></div><div class="overlay">♡　💬　Переглянути</div></button>
+  <button class="post" onclick="openPost(5)"><div class="art"><div class="emoji">📚</div><h3>Таблиця множення</h3><p>Тренуйся у своєму темпі</p></div><div class="overlay">♡　💬　Переглянути</div></button>
+ </div>
+ <div class="caption"><b>mnozhka_blog</b> Привіт, математичні зірочки! 👋 Обирайте допис, натискайте на нього та відкривайте математичні секрети. Я вірю у кожного з вас! 💛</div>
+</section>
+<section id="postdetail" class="panel">
+ <button class="btn" onclick="backPosts()">← До всіх дописів</button>
+ <h2 id="posttitle">Допис Пані Множинки</h2><div class="challenge" id="posttext"></div>
+ <div class="actions"><button class="like" id="like">♡</button><span id="likes">❤️ 24 вподобання</span></div>
+ <b>Коментарі</b><p id="samplecomment" class="muted">2b_star: Ура! Я розв'язав завдання! 🌟</p>
+ <input class="comment" id="comment" placeholder="Залиш свій навчальний коментар…"><button class="btn" style="margin-top:9px" onclick="addComment()">Опублікувати коментар</button><p id="commentmsg" class="muted"></p>
+</section>
+<section id="quiz" class="panel">
+ <h2>🏆 Математичний батл</h2><p class="muted">Обери правильну відповідь. Перевіримо, як ти дружиш із множенням!</p><div class="progress"><span id="bar"></span></div><p id="count" class="muted">Завдання 1 із 8</p><div class="question" id="question">2 × 4 = ?</div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="btn" id="next" onclick="nextQuestion()" disabled>Наступне завдання</button>
+</section>
+<section id="table" class="panel"><h2>📚 Таблиця множення</h2><p class="muted">Натисни на приклад, щоб відкрити відповідь.</p><div class="tablewrap"><table id="multable"></table></div><div class="challenge">Порада Пані Множинки: починай із прикладів, які вже знаєш. Крок за кроком усе вийде! 💛</div></section>
+<div class="footer">Навчальний Instagram-макет для 2 класу · Пані Множинка ©</div>
+</div>
+<script>
+const tabs=document.querySelectorAll('.tab');
+function showView(id){document.querySelectorAll('.view,.panel').forEach(x=>x.style.display='none');document.getElementById(id).style.display=(id==='posts'?'block':'block');tabs.forEach(t=>t.classList.toggle('active',t.dataset.view===id));}
+tabs.forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view)));
+const postData=[
+['Множення — це зручно!','3 × 2 — це двічі взяти по три: 3 + 3 = 6. Спробуй самостійно: 4 × 2 = ? Підказка: 4 + 4. Відповідь: 8.'],
+['Задача дня','У трьох кошиках лежить по 4 яблука. Скільки яблук разом? Розв’язання: 4 × 3 = 12. Відповідь: 12 яблук.'],
+["Секрет п’ятірок",'5 × 2 = 10; 5 × 3 = 15; 5 × 4 = 20. Помітив закономірність? Відповіді закінчуються на 0 або 5!'],
+['Знайди помилку','Хтось написав: 6 × 4 = 26. Чи правильно? Ні! Правильна відповідь: 24. Молодець, якщо помітив помилку!'],
+['Математичний батл','Переходь у вкладку «Математичний батл» і виконай 8 завдань. Перевір, скільки правильних відповідей зможеш набрати!'],
+['Таблиця множення','Переходь у вкладку «Таблиця» та натискай на клітинки. Ти побачиш відповіді й зможеш тренуватися самостійно.']
+];
+function openPost(i){document.getElementById('posts').style.display='none';document.getElementById('postdetail').style.display='block';document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('posttitle').textContent=postData[i][0];document.getElementById('posttext').textContent=postData[i][1];document.getElementById('commentmsg').textContent='';document.getElementById('comment').value='';document.getElementById('like').textContent='♡';}
+function backPosts(){document.getElementById('postdetail').style.display='none';showView('posts')}
+document.getElementById('like').onclick=()=>{let b=document.getElementById('like');b.textContent=b.textContent==='♡'?'♥':'♡'};
+function addComment(){let v=document.getElementById('comment').value.trim();document.getElementById('commentmsg').textContent=v?'Твій коментар: «'+v+'»':'Напиши короткий коментар перед публікацією.'}
+document.getElementById('follow').onclick=()=>{let b=document.getElementById('follow');let on=b.textContent==='Підписатися';b.textContent=on?'Ви підписані':'Підписатися';document.getElementById('followers').textContent=on?'129':'128';};
+const qs=[['2 × 4 = ?',8,[6,8,10]],['3 × 5 = ?',15,[12,15,18]],['4 × 4 = ?',16,[12,16,20]],['5 × 6 = ?',30,[25,30,35]],['2 × 9 = ?',18,[16,18,20]],['3 × 7 = ?',21,[18,21,24]],['4 × 8 = ?',32,[28,32,36]],['5 × 9 = ?',45,[40,45,50]]];let qi=0,score=0,answered=false;
+function renderQ(){answered=false;document.getElementById('count').textContent=`Завдання ${qi+1} із ${qs.length}`;document.getElementById('question').textContent=qs[qi][0];document.getElementById('feedback').textContent='';document.getElementById('next').disabled=true;document.getElementById('next').textContent=qi===qs.length-1?'Побачити результат':'Наступне завдання';document.getElementById('bar').style.width=(qi/qs.length*100)+'%';let a=document.getElementById('answers');a.innerHTML='';qs[qi][2].forEach(n=>{let b=document.createElement('button');b.className='answer';b.textContent=n;b.onclick=()=>choose(n);a.appendChild(b)})}
+function choose(n){if(answered)return;answered=true;let correct=qs[qi][1]===n;if(correct)score++;document.querySelectorAll('.answer').forEach(x=>x.disabled=true);document.getElementById('feedback').textContent=correct?'🎉 Правильно! Чудова робота!':'😊 Правильна відповідь — '+qs[qi][1]+'. Спробуй запам’ятати!';document.getElementById('next').disabled=false;document.getElementById('bar').style.width=((qi+1)/qs.length*100)+'%'}
+function nextQuestion(){if(qi===qs.length-1){document.getElementById('question').textContent=`Твій результат: ${score} із ${qs.length}!`;document.getElementById('answers').innerHTML='';document.getElementById('feedback').textContent=score===8?'Ти — суперзірка множення! 🌟':'Кожне тренування робить тебе сильнішим! Спробуй ще раз 💛';document.getElementById('next').textContent='Пройти ще раз';document.getElementById('next').onclick=()=>{qi=0;score=0;document.getElementById('next').onclick=nextQuestion;renderQ()};return}qi++;renderQ()}
+
+const storySets = [
+ {emoji:"🧺",title:"Історія про кошики",text:"У кожному кошику по 3 яблука. Є 2 однакові кошики. Скільки яблук разом?",choices:["5","6","9"],correct:"6",good:"Так! 3 × 2 = 6 яблук. Чудово!",bad:"Порахуємо трійками: 3, 6. Отже, 3 × 2 = 6."},
+ {emoji:"🐝",title:"Бджолина загадка",text:"До кожної квітки прилетіло по 4 бджілки. Квіток три. Скільки всього бджілок?",choices:["7","12","14"],correct:"12",good:"Правильно! 4 × 3 = 12 бджілок!",bad:"Додай 4 тричі: 4 + 4 + 4 = 12."},
+ {emoji:"🚀",title:"Мінічелендж",text:"Ракета готова стартувати! Обчисли 5 × 4, щоб запустити її.",choices:["15","20","25"],correct:"20",good:"Старт! 5 × 4 = 20. Ти математична зірка! 🚀",bad:"Згадай лічбу п'ятірками: 5, 10, 15, 20."},
+ {emoji:"💡",title:"Математична підказка",text:"Як швидко обчислити 2 × 6? Це означає взяти число 6 двічі.",choices:["6 + 2","6 + 6","2 + 2"],correct:"6 + 6",good:"Саме так! 6 + 6 = 12, отже 2 × 6 = 12.",bad:"Множення на 2 — це подвоєння числа: 6 + 6."},
+ {emoji:"⭐",title:"Зіркова перемога",text:"Останнє запитання! Скільки буде 3 × 4?",choices:["7","10","12"],correct:"12",good:"Браво! Ти впорався/впоралася! 3 × 4 = 12.",bad:"Порахуємо четвірками: 4, 8, 12."}
+];
+let storyIndex=0, storyAnswered=false;
+function openStory(i){storyIndex=i;document.getElementById('storyViewer').classList.add('show');renderStory()}
+function closeStory(){document.getElementById('storyViewer').classList.remove('show')}
+function renderStory(){
+ const s=storySets[storyIndex];storyAnswered=false;
+ document.getElementById('storyEmoji').textContent=s.emoji;
+ document.getElementById('storyTitle').textContent=s.title;
+ document.getElementById('storyText').textContent=s.text;
+ document.getElementById('storyFeedback').textContent='';
+ document.getElementById('storyCounter').textContent=(storyIndex+1)+' / '+storySets.length;
+ document.getElementById('storyProgress').style.setProperty('--story-width',((storyIndex+1)/storySets.length*100)+'%');
+ const box=document.getElementById('storyChoices');box.innerHTML='';
+ s.choices.forEach(choice=>{const b=document.createElement('button');b.textContent=choice;b.onclick=()=>answerStory(choice);box.appendChild(b)});
+}
+function answerStory(choice){
+ if(storyAnswered)return;storyAnswered=true;const s=storySets[storyIndex];
+ document.querySelectorAll('#storyChoices button').forEach(b=>b.disabled=true);
+ document.getElementById('storyFeedback').textContent=choice===s.correct?'🎉 '+s.good:'💛 '+s.bad;
+}
+function nextStory(){if(storyIndex<storySets.length-1){storyIndex++;renderStory()}else{closeStory()}}
+function prevStory(){if(storyIndex>0){storyIndex--;renderStory()}}
+
+renderQ();let html='<tr><th>×</th>'+Array.from({length:9},(_,i)=>`<th>${i+1}</th>`).join('')+'</tr>';for(let r=1;r<=9;r++){html+='<tr><th>'+r+'</th>';for(let c=1;c<=9;c++)html+=`<td onclick="this.textContent='${r*c}'">${r} × ${c}</td>`;html+='</tr>'}document.getElementById('multable').innerHTML=html;
+</script>
+</body></html>
